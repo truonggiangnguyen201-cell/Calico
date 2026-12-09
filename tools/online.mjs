@@ -28,6 +28,7 @@ const report = { code: '', result: false, turnsA: 0, turnsB: 0, reconnect: 'not 
 
 async function step(p, who, key) {
   if (p.picker && !p.pickerDone) {
+    who.ab('wait', '.offer-card')
     for (let i = 1; i <= 3; i++) who.ab('click', `.offer-card:nth-child(${i})`)
     who.ab('click', '.offer .btn')
     return
@@ -41,14 +42,15 @@ async function step(p, who, key) {
     report[key]++
     return
   }
-  if (p.take) who.ab('click', '.market .tile-btn:first-child')
+  if (p.take) who.ab('click', '.market .tile-btn:not([disabled])')
 }
 
 try {
   for (const w of [A, B]) w.ab('set', 'viewport', '1280', '800')
   A.ab('open', base)
+  A.ab('wait', '.title nav .btn.teal')
   A.ab('click', '.title nav .btn.teal')
-  await wait(300)
+  A.ab('wait', '.tabs button')
   A.ab('click', '.tabs button:last-child')
   A.ab('fill', '.field input', 'Lan')
   A.ab('click', '.setup .btn.big')
@@ -57,8 +59,9 @@ try {
   A.shot('1-lobby')
 
   B.ab('open', base)
+  B.ab('wait', '.title nav .btn.teal')
   B.ab('click', '.title nav .btn.teal')
-  await wait(300)
+  B.ab('wait', '.tabs button')
   B.ab('click', '.tabs button:last-child')
   B.ab('fill', '.field input', 'Minh')
   B.ab('fill', '.join .code', report.code)
@@ -88,8 +91,9 @@ try {
       A.shot('5-after-reconnect')
       continue
     }
-    await step(pa, A, 'turnsA')
-    await step(pb, B, 'turnsB')
+    for (const [p, who, k] of [[pa, A, 'turnsA'], [pb, B, 'turnsB']]) {
+      try { await step(p, who, k) } catch (e) { report.retries = (report.retries ?? 0) + 1; if (report.retries > 40) throw e }
+    }
     await wait(300)
   }
   console.log(JSON.stringify(report))
