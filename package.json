@@ -1,0 +1,29 @@
+{
+  "name": "ao-sen",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "sim": "node tools/sim.ts",
+    "arena": "node tools/arena.ts",
+    "dev": "npm run dev -w @aosen/web",
+    "build": "npm run build -w @aosen/web",
+    "server": "node apps/server/src/index.ts",
+    "start": "node apps/server/src/index.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
