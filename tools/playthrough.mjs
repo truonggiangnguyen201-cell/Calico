@@ -29,7 +29,7 @@ let result = 'timeout'
 let turns = 0
 try {
   ab('set', 'viewport', width, height)
-  ab('open', 'http://localhost:8830/')
+  ab('open', process.env.BASE ?? 'http://localhost:8830/')
   ab('wait', '.title nav .btn')
   shot('0-menu')
   if (mode === 'tutorial') ab('click', '.title nav .btn.cream')

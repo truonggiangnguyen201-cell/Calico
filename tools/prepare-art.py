@@ -335,14 +335,14 @@ def build_lotus(ctx):
 def build_stones(ctx):
     for kind, file in STONE_FILES.items():
         cut = keep_components(cutout(ctx.load(file), t_out=12), min_frac=0.3)
-        stone = fit_width(trim(cut), 256)
+        stone = fit_width(trim(cut), 384)
         ctx.orientation.setdefault("stones", Counter())[hex_orientation(stone)] += 1
         ctx.save("stones", f"stone_{kind}.png", stone)
 
 
 def build_ui(ctx):
     logo = keep_components(cutout(ctx.load("AO SEN Lotus Leaf Logo.png"), t_out=10), min_frac=0.01, merge=6)
-    ctx.save("ui", "logo.png", fit_width(trim(logo), 900))
+    ctx.save("ui", "logo.png", fit_width(trim(logo), 1400))
 
     frame = keep_components(cutout(ctx.load("Bamboo Lotus Parchment Frame.png"), t_out=10), min_frac=0.3)
     ctx.save("ui", "frame.png", fit_width(trim(frame), 1000))
